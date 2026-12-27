@@ -2,9 +2,11 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gia phả họ Nguyễn</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#86180f"><meta name="apple-mobile-web-app-title" content="Gia phả"><meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playball&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=%E9%98%AE%E6%97%8F%E5%AE%B6%E8%AD%9C&display=swap" rel="stylesheet">
 <style>
@@ -38,13 +40,13 @@ nav{order:9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));backgroun
 nav button{flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:6px 0;font-size:clamp(13px,3.7vw,17px);white-space:nowrap}}
 @media(min-width:700px){
 body{position:relative}header{height:104px;padding-top:18px}header::after{position:absolute;left:12px;right:12px;top:84px;margin:0 -12px}
-#note,#pubE,#soon,main{margin-left:76px}
-nav{position:absolute;z-index:5;left:0;top:104px;bottom:0;width:76px;overflow:hidden;background:#6d1210;display:flex;flex-direction:column;gap:4px;padding:12px 0;transition:width .18s}
+#note,#pubE,main{margin-left:76px}
+nav{position:absolute;z-index:5;left:0;top:104px;bottom:0;width:76px;overflow:clip;background:#6d1210;display:flex;flex-direction:column;gap:4px;padding:12px 0;transition:width .18s}
 nav button{min-height:58px;padding:0 24px;gap:20px;white-space:nowrap;width:232px;flex:none}nav button[data-v=tk]{margin-top:auto}
 nav span{opacity:0;transition:opacity .18s}
 nav:has(:focus-visible){width:232px;box-shadow:6px 0 18px #2a0c0c66}nav:has(:focus-visible) span{opacity:1}}
 @media(min-width:700px) and (hover:hover){nav:hover{width:232px;box-shadow:6px 0 18px #2a0c0c66}nav:hover span{opacity:1}nav button:not([aria-pressed=true]):hover{background:#86180f}}
-@media(min-width:700px) and (hover:none){nav{width:96px}#note,#pubE,#soon,main{margin-left:96px}nav button{width:96px;flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:15px}nav span{opacity:1}nav:has(:focus-visible){width:96px;box-shadow:none}}
+@media(min-width:700px) and (hover:none){nav{width:96px}#note,#pubE,main{margin-left:96px}nav button{width:96px;flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:15px}nav span{opacity:1}nav:has(:focus-visible){width:96px;box-shadow:none}}
 header::after{content:"";display:block;height:16px;margin:4px -12px 0;border-block:1px solid #d9ad55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 12H20V2H5V9H15V5.5H10M20 12H24' fill='none' stroke='%23d9ad55' stroke-width='1.3'/%3E%3C/svg%3E") center/24px 14px repeat-x}
 #note{background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(16px,3vw);display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:17px;line-height:1.35}
 #note button{flex:none}
@@ -52,14 +54,6 @@ header::after{content:"";display:block;height:16px;margin:4px -12px 0;border-blo
 <header><div class="bien"><span lang="zh-Hant" aria-hidden="true">阮族</span><h1>Gia phả họ Nguyễn</h1><span lang="zh-Hant" aria-hidden="true">家譜</span></div></header>
 <nav id="nav" aria-label="Các mục"><button data-v="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v6M5 15v-3h14v3M12 9v3"/><rect x="9" y="2" width="6" height="5"/><rect x="2" y="15" width="6" height="6"/><rect x="16" y="15" width="6" height="6"/><path d="M12 12v3"/><rect x="9" y="15" width="6" height="6"/></svg><span>Cây</span></button><button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.500 3 3.500 6"/></svg><span>Thành viên</span></button><button data-v="gio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 14h14l-1.500 7h-11zM9 14V7M12 14V5M15 14V7M12 5c-1.500-1.500 1.500-2 0-3.500"/></svg><span>Ngày giỗ</span></button><button data-v="lich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 2.500V7M16 2.500V7M8 14h2M14 14h2M8 17.500h2"/></svg><span>Lịch</span></button><button data-v="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg><span>Tài khoản</span></button></nav>
 <div id="note" role="status" hidden><span id="noteT"></span><button id="noteB" hidden>Thoát cây mẫu</button></div>
-<style>
-#soon{display:flex;background:var(--bg);border-bottom:3px double var(--line);padding-inline:max(16px,3vw);gap:0 28px}
-#soon button{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:6px 0;text-align:left;line-height:1.2}
-#soon button+button{border-left:1px solid var(--line);padding-left:28px}
-#soon b{font-weight:600;display:block}#soon small{display:block;font-size:17px;color:var(--soft)}#soon .r{flex:none;font-size:18px;color:var(--act);font-weight:600}
-@media(max-width:700px){#soon{display:block}#soon button{width:100%}#soon button+button{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-</style>
-<div id="soon" role="group" aria-label="Giỗ sắp tới" hidden></div>
 <style>
 main{flex:1;min-height:0;display:flex}
 main>section{flex:1;overflow:auto}
@@ -101,7 +95,32 @@ main>section{flex:1;overflow:auto}
 .rows>.muted{padding-top:12px}.muted{color:var(--soft)}.pad h2{font-size:34px}
 </style>
 <section id="list" class="pad" hidden><div class="filt"><input id="q" type="search" placeholder="Tìm theo tên" aria-label="Tìm theo tên"><select id="fGen" aria-label="Lọc theo đời"></select><select id="fBr" aria-label="Lọc theo chi"></select></div><p id="cnt" class="muted"></p><ul class="rows" id="people"></ul></section>
-<section id="gio" class="pad" hidden><h2>Giỗ sắp tới</h2><p class="muted">Ngày dương được đổi từ âm lịch Việt Nam. Tháng thiếu ngày 30 thì tính ngày 29.</p><ul class="rows" id="gios"></ul></section>
+<style>
+#gio{padding-top:0}#gio>*{max-width:1000px}
+#hero{max-width:none!important;margin:0 calc(-1*max(16px,3vw)) 20px;background:linear-gradient(#4a0c0a,#7d1712 70%,#5f0d10);color:#fbe6b4;border-bottom:3px double var(--gold)}
+#heroIn{max-width:1000px;margin:auto;padding:22px 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center}
+#hero h2{color:var(--gold);font-size:clamp(30px,5vw,44px)}#hero p{margin:4px 0;font-size:19px}#hero .big{font:600 clamp(46px,9vw,72px)/1 Lora,serif;color:#ffd766;margin:8px 0}#hero .big small{font-size:.4em;margin-left:.3em}
+#hero .act{margin-top:12px}#hero button{border-color:var(--gold);font-family:Lora,serif;font-size:18px;color:#fbe6b4}#hero #burn{background:var(--gold);color:#5f0d10;font-weight:600}
+#hero svg{width:100%;height:auto;display:block}
+@media(max-width:560px){#heroIn{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:18px 16px}#hero .act button{flex:1 1 100%}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.7s ease-in-out infinite alternate}.flame.b{animation-delay:-.8s}
+@keyframes fl{0%{transform:scale(1,1)}40%{transform:scale(.88,1.1) skewX(3deg)}100%{transform:scale(1.06,.92) skewX(-3deg)}}
+.smoke path,.tip{opacity:0}.lit .tip{opacity:1}.lit .smoke path{stroke-dasharray:26 120;animation:sm 5s linear infinite}.lit .smoke path:nth-child(2){animation-delay:-1.7s}.lit .smoke path:nth-child(3){animation-delay:-3.3s}
+@keyframes sm{0%{stroke-dashoffset:26;opacity:0}20%{opacity:.75}100%{stroke-dashoffset:-110;opacity:0}}
+@media (prefers-reduced-motion:reduce){.lit .smoke path{opacity:.6;stroke-dasharray:none}}
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-block:0 8px}
+.yr button{padding:6px 0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 17px/1 Lora,serif;background:light-dark(#fdf5dd,#2d130d)}
+.yr button i{font:600 13px/20px Lora,serif;min-width:20px;border-radius:10px;background:var(--son);color:#ffe9b0}.yr button:disabled{opacity:.45}.yr button[aria-pressed=true]{background:var(--act);color:var(--on)}
+@media(max-width:560px){.yr{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mon{margin:22px 0 8px;font-size:26px;display:flex;align-items:center;gap:14px}.mon::after{content:"";flex:1;border-top:3px double var(--line)}
+#gios{border:0;margin-top:0;display:grid;gap:10px}
+#gios button{border:1px solid var(--line);background:light-dark(#fdf5dd,#2d130d);padding:0 14px 0 0;align-items:stretch;gap:14px}
+#gios .tile{flex:none;width:74px;display:flex;flex-direction:column;text-align:center;background:light-dark(#fff,#fbefcb);color:#2b1509;font-family:Lora,serif}
+#gios .tile i{font:600 14px/24px Lora,serif;background:var(--son);color:#ffe9b0}#gios .tile b{font-size:32px;line-height:46px;font-weight:600}
+#gios .who{flex:1;padding-block:9px}#gios .r{align-self:center}#gios .r b{display:block;font-size:26px;line-height:1.1;font-weight:600}
+#gios .near{border:2px solid var(--act)}#gios .near .tile i{background:#e07a12;color:#fff}
+</style>
+<section id="gio" class="pad" hidden><div id="hero"><div id="heroIn"></div></div><div class="yr" id="yr" role="group" aria-label="Chọn tháng âm lịch"></div><div id="gios" class="rows"></div></section>
 <style>
 #lich>*{max-width:1000px}
 .cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
@@ -109,33 +128,33 @@ main>section{flex:1;overflow:auto}
 .cbar input{width:auto}
 .chead{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;margin-block:16px 10px}
 .chead button{padding:0;font:30px/1 Lora,serif}.chead p{margin:2px 0 0;font-size:18px;line-height:1.35}
-#lich{--o:light-dark(#fffaf0,#32160f);--sat:light-dark(#dce8f3,#1c2c42);--sun:light-dark(#fbd9cd,#4c1a14);--satT:light-dark(#174a86,#a8cdf7);--sunT:light-dark(#b3170f,#ffa28d);--am:light-dark(#17603a,#9bdca9);--now:light-dark(#ffc933,#d9a02a)}
-#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-width:1px 0 0 1px}
-#grid>*{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-#grid>span{text-align:center;font:600 18px/40px Lora,serif;background:#5b2a10;color:#fff3d6}#grid>span.t7{background:#174a86}#grid>span.cn{background:#b3170f}
-#grid button{padding:6px 2px 8px;font-family:Lora,serif;line-height:1.2;text-align:center;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--o)}
-#grid b{font-size:25px;font-weight:600}#grid em{font-style:normal;font-weight:600;font-size:18px;color:var(--am);padding:0 5px}#grid i{font-style:normal;font-size:17px}
+#lich{--bg:light-dark(#e6eef9,#0b1530);--ink:light-dark(#10203f,#eaf1ff);--soft:light-dark(#3f5478,#a9bbdd);--line:light-dark(#9db4d8,#33497a);--act:light-dark(#1b4a9c,#8fb8ff);--on:light-dark(#fff,#0b1530);--o:light-dark(#fff,#16264d);--sat:light-dark(#cfe3ff,#1f3b75);--sun:light-dark(#ffdcd8,#5a1f2b);--satT:light-dark(#0f4fb5,#a9ccff);--sunT:light-dark(#d0141c,#ff9c9c);--am:light-dark(#0c7a45,#7fe0a6);background:var(--bg);color:var(--ink)}
+#lich h2{color:var(--act)}#lich input{background:var(--o)}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#grid>*{border:0;border-radius:6px}
+#grid>span{text-align:center;font:600 18px/40px Lora,serif;background:#1b4a9c;color:#fff}#grid>span.t7{background:#0f7fc4}#grid>span.cn{background:#d0141c}
+#grid button{padding:6px 1px 8px;font-family:Lora,serif;line-height:1.2;text-align:center;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--o)}
+#grid b{font-size:26px;font-weight:600}#grid em{font-style:normal;font-weight:600;font-size:19px;color:var(--am);padding:0 5px}#grid i{font-style:normal;font-size:17px;color:var(--soft)}
 #grid button.t7{background:var(--sat)}#grid button.t7 b{color:var(--satT)}#grid button.cn{background:var(--sun)}#grid button.cn b{color:var(--sunT)}
-#grid .sr em,.lg .sr{background:#17603a;color:#fff}
-#grid button.td{background:var(--now)}#grid button.td :is(b,i){color:#2b1509}#grid .td:not(.sr) em{color:#0d4527}
-#grid button.gd{background:var(--son)}#grid button.gd :is(b,i){color:#ffe9b0}#grid .gd:not(.sr) em{color:#ffd45e}
-#grid .gd.td{box-shadow:inset 0 0 0 5px #ffc933}
-#grid .out>*{opacity:.4}
-#grid .pick{outline:4px solid var(--ink);outline-offset:-4px}
-.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-block:12px;font:17px/1.3 Lora,serif}.lg span{display:flex;align-items:center;gap:7px}.lg i{width:22px;height:22px;border:1px solid var(--line)}
+#grid button.sr{background:#ffe04d}#grid button.sr :is(b,i){color:#3a2a00}#grid button.sr em{color:#075c32}
+#grid button.gd{background:#b3121a}#grid button.gd :is(b,i){color:#fff}#grid button.gd em{color:#ffe04d}
+#grid button.td{background:#1b4a9c}#grid button.td :is(b,i){color:#fff}#grid button.td em{color:#a8f0c4}#grid button.gd.td{background:#b3121a;box-shadow:inset 0 0 0 5px #4f9bff}
+#grid .out{opacity:.45}
+#grid .pick{outline:4px solid light-dark(#ff7a00,#ffb25c);outline-offset:-2px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-block:14px;font:17px/1.3 Lora,serif}.lg span{display:flex;align-items:center;gap:7px}.lg i{width:24px;height:24px;border-radius:5px}
 @media(max-width:600px){#grid i{font-size:14.5px}#grid i span{display:block}#lich .cbar input{flex:1 0 190px}}
 #day{margin-block:20px;padding:18px;border:4px double var(--line);text-align:center}#day p{margin:4px 0}#day .act{justify-content:center;margin-top:10px}#day{background:var(--o)}#lich .am{color:var(--am);font-weight:600;font-size:21px}
 #week{list-style:none;padding:0;margin:0 auto;border-top:3px double var(--line)}
 #week li{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;padding:0 8px 0 0;border:1px solid var(--line);border-top:0;align-items:stretch;background:var(--o)}#week li>div{padding-block:12px}
-#week li>div:first-child{text-align:center;font:20px/1.3 Lora,serif}#week b{display:block;font-size:34px;line-height:1.1;font-weight:600}#week li>div:first-child{background:#5b2a10;color:#fff3d6}#week li>div.t7{background:#174a86}#week li>div.cn{background:#b3170f}
-#week p{margin:0;line-height:1.4}#week .td{background:var(--now);color:#2b1509}#week .td .am{color:#0d4527}#week .act{margin-top:6px}
-.gb{background:var(--son);color:#f7dfa0;border-color:var(--son)}
+#week li>div:first-child{text-align:center;font:20px/1.3 Lora,serif}#week b{display:block;font-size:34px;line-height:1.1;font-weight:600}#week li>div:first-child{background:#1b4a9c;color:#fff}#week li>div.t7{background:#0f7fc4}#week li>div.cn{background:#d0141c}
+#week p{margin:0;line-height:1.4}#week .td{background:#ffe04d;color:#10203f}#week .td .am{color:#075c32}#week .act{margin-top:6px}
+.gb{background:#b3121a;color:#fff;border-color:#b3121a}
 </style>
 <section id="lich" class="pad" hidden>
 <div class="cbar"><div id="cMode"><button data-m="month">Tháng</button><button data-m="week">Tuần</button></div><button id="cNow">Hôm nay</button><input type="date" id="cGo" aria-label="Đến ngày"></div>
 <div class="chead"><button id="cPrev" aria-label="Lùi">‹</button><div><h2 id="cT"></h2><p id="cS"></p></div><button id="cNext" aria-label="Tới">›</button></div>
-<div id="grid"></div><div class="lg" id="lg"><span><i style="background:var(--now)"></i>Hôm nay</span><span><i style="background:var(--son)"></i>Có giỗ</span><span><i class="sr"></i>Mùng 1, rằm</span><span><b style="color:var(--am)">Chữ xanh</b> ngày âm</span></div><div id="day" aria-live="polite"></div><ul id="week"></ul></section>
-<section id="tk" class="pad" hidden><h2>Tài khoản</h2><div id="tkIn"></div></section>
+<div id="grid"></div><div class="lg" id="lg"><span><i style="background:#1b4a9c"></i>Hôm nay</span><span><i style="background:#b3121a"></i>Có giỗ</span><span><i style="background:#ffe04d"></i>Mùng 1, rằm</span><span><b style="color:var(--am)">Chữ xanh</b> ngày âm</span></div><div id="day" aria-live="polite"></div><ul id="week"></ul></section>
+<section id="tk" class="pad" hidden><h2>Tài khoản</h2><div id="tkIn"></div><div id="cai" hidden><h2>Cài lên màn hình chính</h2><p id="caiT"></p><button class="go" id="caiB" hidden>Cài đặt</button></div></section>
 </main>
 <style>
 dialog{border:0;padding:12px;background:var(--bg);color:var(--ink);width:min(470px,100vw);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;overflow:auto}
@@ -207,7 +226,389 @@ const diff=F((s-a)/29);let M=diff+11,leap=false;if(b-a>365){const o=leapOff(a);i
 function toSolar(d,m,y){const a=m<11?m11(y-1):m11(y),b=m<11?m11(y):m11(y+1);let o=m-11;if(o<0)o+=12;if(b-a>365&&o>=leapOff(a))o++;
 const k=F(0.5+(a-2415021.076998695)/29.530588853),s=newMoon(k+o),len=newMoon(k+o+1)-s;return s+Math.min(d,len)-1}
 </script>
-<script src="store.js"></script>
+<script>
+/* Ai có link cũng xem được bản công khai. Người cập nhật đăng nhập, dữ liệu gốc lưu ở repo private;
+   sau mỗi lần lưu, bản công khai (đã bỏ thông tin riêng của người còn sống) được ghi vào nhánh "data" của repo web.
+   Trang chính gọi window.claude.use('db') để lấy kho dữ liệu; file này cung cấp kho đó. */
+(() => {
+const CFG = 'gp_cfg', SES = 'gp_session', API = 'https://api.github.com/repos/';
+const ROLES = { admin: 'Quản trị', edit: 'Người cập nhật' };
+const SITE = { owner: 'vietng228', repo: 'giapha', branch: 'data', path: 'data.json' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const read = k => { try { return JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k)); } catch { return null; } };
+let cfg = read(CFG), data = null, sha = null, user = null, queue = Promise.resolve(), busy = false, timer = 0, siteQueue = Promise.resolve();
+const listeners = { people: [], families: [] };
+
+/* ---- GitHub ---- */
+const repoUrl = () => API + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo);
+const fileUrl = () => repoUrl() + '/contents/' + cfg.path.split('/').map(encodeURIComponent).join('/');
+const call = (url, opt = {}) => fetch(url, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } })
+  .catch(() => { throw Error('Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.'); });
+const enc = o => { let s = ''; for (const b of new TextEncoder().encode(JSON.stringify(o))) s += String.fromCharCode(b); return btoa(s); };
+const dec = b => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0))));
+function httpError(r) {
+  if (r.status === 401) return Error('Mã truy cập GitHub sai hoặc đã hết hạn.');
+  if (r.status === 403) return Error('Mã truy cập không có quyền ghi, hoặc GitHub đang giới hạn. Thử lại sau.');
+  if (r.status === 404) return Error('Không tìm thấy repo, hoặc mã truy cập không được cấp quyền vào repo này.');
+  return Error('GitHub báo lỗi ' + r.status + '.');
+}
+async function pull() {
+  const r = await call(fileUrl() + '?ref=' + encodeURIComponent(cfg.branch));
+  if (r.status === 404) { // file chưa có, hay là không vào được repo?
+    const repo = await call(repoUrl());
+    if (!repo.ok) throw httpError(repo);
+    if (!(await repo.json()).private) throw Error('Repo này đang công khai. Chuyển repo dữ liệu sang private rồi kết nối lại.');
+    sha = null; data = { users: [], people: {}, families: {} }; return;
+  }
+  if (!r.ok) throw httpError(r);
+  const j = await r.json();
+  if (!j.content) throw Error('File dữ liệu quá lớn để đọc trực tiếp.');
+  if (j.sha !== sha) { data = { users: [], people: {}, families: {}, ...dec(j.content) }; sha = j.sha; }
+}
+/* Mỗi lần lưu là một commit. Máy khác vừa lưu thì tải bản mới rồi áp lại đúng thay đổi này. */
+function change(fn, who = user?.username) {
+  const job = queue.then(async () => {
+    busy = true;
+    try {
+      for (let i = 0; ; i++) {
+        const next = structuredClone(data); fn(next);
+        const r = await call(fileUrl(), { method: 'PUT', body: JSON.stringify({ message: 'Cập nhật gia phả (' + who + ')', content: enc(next), branch: cfg.branch, ...(sha && { sha }) }) });
+        if (r.ok) { sha = (await r.json()).content.sha; data = next; emit(); clearTimeout(timer); timer = setTimeout(publish, 4000); return; }
+        if (i > 1 || (r.status !== 409 && r.status !== 422)) throw httpError(r);
+        await pull();
+      }
+    } finally { busy = false; }
+  });
+  queue = job.catch(() => {});
+  return job;
+}
+
+/* ---- bản công khai ---- */
+const LIVING = ['name', 'alias', 'gender', 'family', 'order', 'branch'], GONE = [...LIVING, 'kind', 'birth', 'dead', 'death', 'ld', 'lm', 'leap', 'grave', 'bio'];
+const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k]).map(k => [k, o[k]]));
+const publicCopy = () => ({ people: Object.fromEntries(Object.entries(data.people).map(([id, p]) => [id, pick(p, p.dead ? GONE : LIVING)])), families: data.families });
+const siteUrl = path => API + SITE.owner + '/' + SITE.repo + '/contents/' + path;
+function sitePut(path, message, make) {
+  const job = siteQueue.then(async () => {
+    for (let i = 0; ; i++) {
+      const old = await call(siteUrl(path) + '?ref=' + SITE.branch);
+      if (!old.ok && old.status !== 404) throw httpError(old);
+      const j = old.ok ? await old.json() : {}, body = enc(await make(j.content ? dec(j.content) : {}));
+      if ((j.content || '').replace(/\s/g, '') === body) return;
+      const r = await call(siteUrl(path), { method: 'PUT', body: JSON.stringify({ message, content: body, branch: SITE.branch, ...(j.sha && { sha: j.sha }) }) });
+      if (r.ok) return;
+      if (i > 1 || (r.status !== 409 && r.status !== 422)) throw httpError(r);
+    }
+  });
+  siteQueue = job.catch(() => {});
+  return job;
+}
+async function publish() {
+  let msg = '';
+  try { await sitePut(SITE.path, 'Cập nhật bản xem chung', publicCopy); } catch (e) { msg = 'Đã lưu, nhưng bản xem chung chưa cập nhật. ' + e.message; }
+  document.getElementById('pubE').textContent = msg;
+}
+
+/* ---- ổ khóa: mã GitHub được khóa bằng khóa chung, khóa chung được khóa bằng mật khẩu từng người ---- */
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function seal(key, bytes) { const iv = rnd(12); return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) }; }
+const unseal = async (key, box) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.ct)));
+async function pwKey(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return aes(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 1000000, hash: 'SHA-256' }, k, 256));
+}
+const nameId = async n => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('giapha:' + n)));
+async function enroll(name, pw) { // cho phép name đăng nhập bằng pw trên máy bất kỳ
+  if (!data.key) await change(d => { d.key ||= b64(rnd(32)); }, name);
+  const salt = rnd(16), box = await seal(await pwKey(pw, salt), unb64(data.key)), id = await nameId(name);
+  const lock = await seal(await aes(unb64(data.key)), new TextEncoder().encode(JSON.stringify(cfg)));
+  await sitePut('keys.json', 'Cập nhật đăng nhập', k => ({ cfg: lock, users: { ...k.users, [id]: { salt: b64(salt), ...box } } }));
+}
+async function expel(name) { const id = await nameId(name); await sitePut('keys.json', 'Cập nhật đăng nhập', k => { delete k.users?.[id]; return k; }); }
+async function readKeys() {
+  let r = await fetch(siteUrl('keys.json') + '?ref=' + SITE.branch, { cache: 'no-store' }).catch(() => null);
+  if (r?.ok) return dec((await r.json()).content);
+  if (r?.status === 404) return {};
+  r = await fetch('https://raw.githubusercontent.com/' + [SITE.owner, SITE.repo, SITE.branch, 'keys.json'].join('/')).catch(() => null);
+  if (!r || !r.ok && r.status !== 404) throw Error('Không kết nối được. Kiểm tra mạng rồi thử lại.');
+  return r.ok ? r.json() : {};
+}
+async function loadPublic() {
+  const r = await fetch('https://raw.githubusercontent.com/' + [SITE.owner, SITE.repo, SITE.branch, SITE.path].join('/')).catch(() => null);
+  if (!r || !r.ok && r.status !== 404) throw Error();
+  data = { users: [], people: {}, families: {}, ...(r.ok ? await r.json() : {}) };
+  sha = null; // đây là bản rút gọn: lần pull sau phải tải lại bản gốc, không được ghi đè từ bản này
+}
+
+/* ---- kho dữ liệu cho trang chính ---- */
+const snap = c => ({ docs: Object.entries(data[c]).map(([id, d]) => ({ id, data: () => d })), metadata: { fromCache: false } });
+const emit = () => { for (const c in listeners) for (const f of listeners[c]) f(snap(c)); };
+const guard = () => { if (!user) throw Object.assign(Error(), { code: 'invalid_argument' }); };
+const db = {
+  doc(path) { const [c, id] = path.split('/'); return {
+    async set(d) { guard(); await change(x => { x[c][id] = d; }); },
+    async delete() { guard(); await change(x => { delete x[c][id]; }); } }; },
+  async batch(list) { guard(); await change(x => { for (const [c, id, d] of list) if (d) x[c][id] = d; else delete x[c][id]; }); },
+  collection: c => ({ onSnapshot(f) { listeners[c].push(f); f(snap(c)); } }),
+};
+
+/* ---- tài khoản ---- */
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hash(pw, salt = hex(crypto.getRandomValues(new Uint8Array(16)))) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: Uint8Array.from(salt.match(/../g), x => parseInt(x, 16)), iterations: 600000, hash: 'SHA-256' }, key, 256);
+  return { salt, hash: hex(bits) };
+}
+/* "Cụ Ba", "cu ba" và "cuba" là một tên, để các cụ gõ kiểu nào cũng vào được */
+const plainName = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, '');
+function check(name, pw) {
+  if (name !== undefined && !/^[a-z0-9._-]{2,40}$/.test(name)) throw Error('Tên đăng nhập cần ít nhất 2 chữ hoặc số.');
+  if (pw.length < 8 || /^\d+$/.test(pw)) throw Error('Mật khẩu cần ít nhất 8 ký tự và phải có chữ.');
+}
+/* Mật khẩu gợi ý dễ đọc, dễ gõ: bako-tumi-4821 */
+const suggest = () => { const r = crypto.getRandomValues(new Uint32Array(12)), c = 'bcdghklmnprstvx', v = 'aeiou', w = i => c[r[i] % 15] + v[r[i + 1] % 5] + c[r[i + 2] % 15] + v[r[i + 3] % 5];
+  return w(0) + '-' + w(4) + '-' + [8, 9, 10, 11].map(i => r[i] % 10).join(''); };
+const current = () => { const s = read(SES); return s && data.users.find(u => u.id === s.id && u.version === s.version && !u.disabled) || null; };
+const logout = () => { sessionStorage.removeItem(SES); localStorage.removeItem(SES); location.reload(); };
+
+/* ---- màn hình đăng nhập ---- */
+document.head.insertAdjacentHTML('beforeend', `<style>
+#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--field);display:grid;place-items:center;padding:20px}
+#gate .in{width:min(460px,100%);min-height:0;background:var(--bg)}#gate h2{text-align:center;font-size:34px}#gate p{margin:0}
+#gate .seal{justify-self:center;width:84px;font:700 54px/80px "Noto Serif TC",serif;text-align:center;background:var(--son);color:var(--gold)}
+#cai{margin-top:34px!important;padding-top:22px;border-top:3px double var(--line)}#cai h2{font-size:28px}#tkIn{display:grid;gap:16px;margin-top:16px!important;justify-items:start}#tkIn .kid{width:min(420px,100%);grid-template-columns:56px 1fr}#pubE{padding:6px 16px}#aN{width:100%;margin-bottom:14px}
+.usr{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.usr p{margin:0}
+.xem :is(.ed,#first){display:none}
+</style>`);
+const field = (id, label, o = {}) => `<label>${label}<input id="${id}" type="${o.type || 'text'}" value="${esc(o.value)}" autocomplete="${o.ac || 'off'}" autocapitalize="none" spellcheck="false">${o.type === 'password' && o.ac === 'current-password' ? '<span class="ck"><input type="checkbox" id="sh"><span>Hiện mật khẩu</span></span>' : ''}</label>`;
+const val = id => document.getElementById(id).value.trim();
+function gate(title, body, button, submit) {
+  document.getElementById('gate')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="gate"><div class="in"><span class="seal" aria-hidden="true">阮</span><h2>${title}</h2><form id="gF" novalidate>${body}<p class="err" id="gE" role="alert"></p><button class="go" id="gB">${button}</button></form><div id="gX" class="act"><button id="gQ">Quay lại xem</button></div></div></div>`);
+  document.getElementById('gQ').onclick = () => location.reload();
+  return new Promise(done => { document.getElementById('gF').onsubmit = async e => {
+    e.preventDefault(); const b = document.getElementById('gB'); b.disabled = true; b.textContent = 'Đang xử lý…';
+    try { await submit(); done(); } catch (x) { document.getElementById('gE').textContent = x.message; }
+    b.disabled = false; b.textContent = button;
+  }; });
+}
+const connectForm = () => gate('Quản trị kết nối', '<p>Chỉ quản trị cần làm, một lần trên mỗi máy.</p>'
+    + field('gO', 'Chủ repo', { value: cfg?.owner || 'vietng228' }) + field('gR', 'Repo dữ liệu (private)', { value: cfg?.repo || 'giapha-data' })
+    + field('gT', 'Mã truy cập GitHub (token)', { type: 'password' }), 'Kết nối', async () => {
+    cfg = { owner: val('gO'), repo: val('gR'), branch: 'main', path: 'data/gia-pha.json', token: val('gT') };
+    if (!cfg.owner || !cfg.repo || !cfg.token) throw Error('Điền đủ ba ô.');
+    sha = null; await pull(); localStorage.setItem(CFG, JSON.stringify(cfg));
+  });
+async function signIn(u, keep) {
+  sessionStorage.removeItem(SES); localStorage.removeItem(SES);
+  (keep ? localStorage : sessionStorage).setItem(SES, JSON.stringify({ id: u.id, version: u.version })); user = u;
+}
+const setupForm = () => gate('Tạo quản trị đầu tiên', '<p>Gia phả chưa có tài khoản nào.</p>' + field('u', 'Tên đăng nhập', { value: 'admin', ac: 'username' })
+  + field('p', 'Mật khẩu (ít nhất 8 ký tự, có chữ)', { type: 'password', ac: 'new-password' }) + field('p2', 'Nhập lại mật khẩu', { type: 'password', ac: 'new-password' }), 'Tạo tài khoản', async () => {
+  const name = plainName(val('u')), pw = document.getElementById('p').value; check(name, pw);
+  if (pw !== document.getElementById('p2').value) throw Error('Hai mật khẩu chưa giống nhau.');
+  const u = { id: crypto.randomUUID(), username: name, role: 'admin', disabled: false, version: crypto.randomUUID(), ...await hash(pw) };
+  await change(d => { if (d.users.length) throw Error('Đã có quản trị. Tải lại trang để đăng nhập.'); d.users.push(u); }, name);
+  await enroll(name, pw);
+  signIn(u, true);
+});
+const wrong = () => Error('Tên đăng nhập hoặc mật khẩu chưa đúng.');
+function loginForm(admin) { // admin: vừa nhập mã GitHub trên máy này
+  const p = gate(admin ? 'Quản trị đăng nhập' : 'Gia phả họ Nguyễn', field('u', 'Tên đăng nhập', { ac: 'username' }) + field('p', 'Mật khẩu', { type: 'password', ac: 'current-password' })
+    + '<label class="ck"><input type="checkbox" id="k" checked><span>Nhớ đăng nhập trên máy này</span></label>', 'Đăng nhập', async () => {
+    const name = plainName(val('u')), pw = document.getElementById('p').value;
+    if (!admin) {
+      const keys = await readKeys(), box = keys.users?.[await nameId(name)];
+      if (!keys.users) throw Error('Chưa có tài khoản nào. Quản trị bấm nút bên dưới để tạo.');
+      if (!box) throw wrong();
+      let shared; try { shared = await unseal(await pwKey(pw, unb64(box.salt)), box); } catch { throw wrong(); }
+      cfg = JSON.parse(new TextDecoder().decode(await unseal(await aes(shared), keys.cfg)));
+      sha = null; await pull();
+    }
+    const u = data.users.find(x => x.username === name && !x.disabled);
+    if (!u) throw wrong();
+    if (admin) {
+      if (u.role !== 'admin' || (await hash(pw, u.salt)).hash !== u.hash) throw wrong();
+      await enroll(name, pw);
+    }
+    localStorage.setItem(CFG, JSON.stringify(cfg));
+    signIn(u, document.getElementById('k').checked);
+  });
+  document.getElementById('sh').onchange = e => { document.getElementById('p').type = e.target.checked ? 'text' : 'password'; };
+  if (!admin) {
+    document.getElementById('gX').insertAdjacentHTML('beforeend', '<button id="gC">Quản trị: nhập mã GitHub</button>');
+    document.getElementById('gC').onclick = async () => { await connectForm(); await (data.users.length ? loginForm(true) : setupForm()); location.reload(); };
+  }
+  return p;
+}
+
+/* ---- quản lý tài khoản ---- */
+function accountBar() {
+  document.body.classList.toggle('xem', !user);
+  document.getElementById('note').insertAdjacentHTML('afterend', '<p class="err" id="pubE" role="alert"></p>');
+  document.getElementById('list').insertAdjacentHTML('afterbegin', '<button class="add w ed" id="aN">Nhập nhanh nhiều người</button>');
+  document.getElementById('aN').onclick = quick;
+  document.getElementById('tkIn').innerHTML = user
+    ? `<div class="kid"><b>${esc(user.username[0].toUpperCase())}</b><button disabled>${esc(user.username)}<small>${ROLES[user.role]}</small></button></div>
+      <div class="act">${user.role === 'admin' ? '<button class="go" id="aM">Quản lý tài khoản</button>' : ''}<button id="aO">Đăng xuất</button></div>`
+    : '<p>Bạn đang xem gia phả, không cần tài khoản. Muốn thêm hoặc sửa thông tin thì đăng nhập bằng tên và mật khẩu quản trị cấp.</p><button class="go" data-in>Đăng nhập để cập nhật</button>';
+  if (!user) {
+    document.getElementById('eB').insertAdjacentHTML('beforeend', '<button data-in>Đăng nhập để cập nhật</button>');
+    for (const b of document.querySelectorAll('[data-in]')) b.onclick = login; return;
+  }
+  document.getElementById('aO').onclick = logout;
+  if (user.role === 'admin') document.getElementById('aM').onclick = () => accounts();
+}
+document.body.insertAdjacentHTML('beforeend', '<dialog id="acc" aria-label="Tài khoản"><div class="in" id="accIn"></div></dialog>');
+function accounts(msg = '') {
+  const box = document.getElementById('accIn'), dlg = document.getElementById('acc');
+  box.innerHTML = `<div class="hd"><h2>Tài khoản</h2><button data-o="close">Đóng</button></div><p class="err" id="aE" role="alert">${esc(msg)}</p>`
+    + data.users.map(u => `<div class="usr" data-id="${esc(u.id)}"><p>${esc(u.username)}, ${ROLES[u.role].toLowerCase()}${u.disabled ? ', đã khóa' : ''}</p><div class="act"><button data-o="pw">Đổi mật khẩu</button>${u.id === user.id ? '' : `<button data-o="lock">${u.disabled ? 'Mở khóa' : 'Khóa'}</button>`}</div></div>`).join('')
+    + `<form id="aF" class="usr" novalidate><h2>Thêm tài khoản</h2>${field('nU', 'Tên đăng nhập')}${field('nP', 'Mật khẩu (sửa được, ít nhất 8 ký tự, có chữ)', { value: suggest() })}<label>Quyền<select id="nR"><option value="edit">Người cập nhật</option><option value="admin">Quản trị</option></select></label><button class="go">Thêm</button></form>`;
+  if (!dlg.open) dlg.showModal();
+  const fail = e => { document.getElementById('aE').textContent = e.message; dlg.scrollTop = 0; };
+  const save = async (fn, done) => { try { await fn(); accounts(done); } catch (e) { fail(e); } };
+  box.onclick = async e => {
+    const b = e.target.closest('[data-o]'); if (!b) return;
+    if (b.dataset.o === 'close') return dlg.close();
+    const row = b.closest('.usr'), id = row.dataset.id;
+    if (b.dataset.o === 'lock') { b.disabled = true; const t = data.users.find(x => x.id === id);
+      if (t.disabled) { row.querySelector('[data-o=pw]').click(); return fail(Error('Đặt mật khẩu mới để mở khóa ' + t.username + '.')); }
+      return save(async () => { await change(d => { const u = d.users.find(x => x.id === id); u.disabled = true; u.version = crypto.randomUUID(); }); await expel(t.username); }, 'Đã khóa ' + t.username + '.'); }
+    if (b.dataset.o === 'pw' && !row.querySelector('form')) {
+      row.insertAdjacentHTML('beforeend', `<form novalidate>${field('cP', 'Mật khẩu mới', { value: suggest() })}<button class="go">Lưu mật khẩu</button></form>`);
+      row.querySelector('form').onsubmit = async ev => { ev.preventDefault(); const pw = row.querySelector('input').value;
+        try { check(undefined, pw); } catch (x) { return fail(x); }
+        const h = await hash(pw), version = crypto.randomUUID();
+        const t = data.users.find(x => x.id === id);
+        await save(async () => { await change(d => { Object.assign(d.users.find(x => x.id === id), h, { version, disabled: false }); }); await enroll(t.username, pw); }, 'Đã lưu. ' + t.username + ' đăng nhập bằng: ' + pw);
+        if (id === user.id) logout(); };
+    }
+  };
+  document.getElementById('aF').onsubmit = async e => { e.preventDefault();
+    const name = plainName(val('nU')), pw = document.getElementById('nP').value, role = document.getElementById('nR').value;
+    try { check(name, pw); if (data.users.some(u => u.username === name)) throw Error('Tên đăng nhập đã có.'); } catch (x) { return fail(x); }
+    const u = { id: crypto.randomUUID(), username: name, role, disabled: false, version: crypto.randomUUID(), ...await hash(pw) };
+    save(async () => { await change(d => { d.users.push(u); }); await enroll(name, pw); }, 'Đã thêm. Nhắn cho họ: tên ' + name + ', mật khẩu ' + pw); };
+}
+
+/* ---- nhập nhanh: mỗi dòng một người, số đầu dòng là đời ---- */
+const same = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+const yr = s => (s || '').split('/').pop();
+function isDate(s) { const m = /^(?:(?:(\d{1,2})\/)?(\d{1,2})\/)?(\d{4})$/.exec(s); return !!m && !(m[2] && (m[2] < 1 || m[2] > 12)) && !(m[1] && (m[1] < 1 || m[1] > new Date(m[3], m[2], 0).getDate())); }
+function parsePerson(text, gender) {
+  const [name, ...rest] = text.split(',').map(x => x.trim()).filter(Boolean), p = { name: (name || '').replace(/\s+/g, ' ') }; let wife = 1;
+  if (!p.name) throw Error('thiếu tên');
+  if (/\d/.test(p.name)) throw Error('thiếu dấu phẩy sau tên "' + p.name + '"');
+  p.gender = gender || (/\sthị\s/i.test(p.name.normalize('NFC')) ? 'f' : 'm');
+  for (const raw of rest) { const t = raw.normalize('NFC'), l = t.toLowerCase(); let m;
+    if (l === 'nam') p.gender = 'm'; else if (l === 'nữ') p.gender = 'f'; else if (l === 'con nuôi') p.kind = 'nuoi'; else if (l === 'mất' || l === 'đã mất') p.dead = true;
+    else if ((m = /^giỗ (\d{1,2})\/(\d{1,2})( nhuận)?$/.exec(l)) && m[1] >= 1 && m[1] <= 30 && m[2] >= 1 && m[2] <= 12) { p.dead = true; p.ld = +m[1]; p.lm = +m[2]; p.leap = !!m[3]; }
+    else if ((m = /^mẹ (\d)$/.exec(l))) wife = +m[1];
+    else if ((m = /^(chi|húy|mộ|ghi chú) (.+)$/i.exec(t))) p[{ chi: 'branch', 'húy': 'alias', 'mộ': 'grave', 'ghi chú': 'bio' }[m[1].toLowerCase()]] = m[1].toLowerCase() === 'chi' ? t[0].toUpperCase() + t.slice(1) : m[2];
+    else if (isDate(l)) p.birth = l;
+    else if ((m = /^([\d/]+|\?)?\s*[-–—]\s*([\d/]+|\?)$/.exec(l)) && [m[1], m[2]].every(x => !x || x === '?' || isDate(x))) {
+      p.dead = true; if (m[1] && m[1] !== '?') p.birth = m[1]; if (m[2] !== '?') p.death = m[2];
+      if (p.birth && p.death && +yr(p.death) < +yr(p.birth)) throw Error('năm mất trước năm sinh');
+    } else throw Error('không hiểu "' + raw + '"');
+  }
+  if (p.grave) p.dead = true;
+  const full = /^(\d+)\/(\d+)\/(\d+)$/.exec(p.death || '');
+  if (full && !p.ld) { const l = toLunar(+full[1], +full[2], +full[3]); Object.assign(p, { ld: l.d, lm: l.m, leap: l.leap }); }
+  return { p, wife };
+}
+/* Ghép danh sách vào d (sửa trực tiếp trên d). Người trùng tên, không lệch năm thì dùng lại và chỉ điền chỗ còn trống. */
+function plan(d, text) {
+  const rows = [], errors = [], stack = [], used = new Set, count = {}, now = Date.now();
+  const famOf = id => Object.keys(d.families).filter(f => d.families[f].a === id || d.families[f].b === id).sort((x, y) => (d.families[x].order || 1) - (d.families[y].order || 1));
+  const other = (f, id) => d.families[f].a === id ? d.families[f].b : d.families[f].a, side = g => g === 'f' ? 'b' : 'a';
+  const near = (a, b) => ['birth', 'death'].every(k => !a[k] || !b[k] || yr(a[k]) === yr(b[k]));
+  const upper = (id, seen = new Set) => { if (!id || seen.has(id)) return seen; seen.add(id); const f = d.families[d.people[id]?.family]; if (f) { upper(f.a, seen); upper(f.b, seen); } return seen; };
+  const place = (p, ok) => { const hit = Object.keys(d.people).filter(id => !used.has(id) && same(d.people[id].name) === same(p.name) && near(d.people[id], p) && ok(id));
+    if (hit.length > 1) throw Error('có ' + hit.length + ' người tên ' + p.name + ' trong gia phả, ghi thêm năm sinh');
+    const id = hit[0] || crypto.randomUUID(), old = d.people[id] || {}, r = { ...old };
+    for (const k in p) if (k !== 'name' && k !== 'gender' && !r[k]) r[k] = p[k];
+    d.people[id] = { ...r, name: old.name || p.name, gender: old.gender || p.gender, updated: now }; used.add(id); return [id, !!hit[0]]; };
+  text.split('\n').forEach((line, i) => { if (!line.trim()) return;
+    try {
+      const m = /^\s*(\d{1,2})\s*[.):]?\s+(.+)$/.exec(line.replace(/\u00a0/g, ' ')); if (!m) throw Error('đầu dòng cần số đời, ví dụ: 2 Nguyễn Văn A');
+      const lv = +m[1], [self, ...wives] = m[2].split('+'), { p, wife } = parsePerson(self);
+      let par = null;
+      if (stack.length) { while (stack.length && stack.at(-1).lv >= lv) stack.pop(); par = stack.at(-1); if (!par) { if (rows.length) throw Error('không tìm thấy cha mẹ ở đời ' + (lv - 1) + ' phía trên'); } else if (par.lv !== lv - 1) throw Error('nhảy từ đời ' + par.lv + ' sang đời ' + lv); }
+      const mine = par ? famOf(par.id) : [];
+      const [id, had] = place(p, x => !par || !d.people[x].family || !d.families[d.people[x].family] || mine.includes(d.people[x].family));
+      stack.push({ lv, id });
+      if (par && !mine.includes(d.people[id].family)) {
+        if (upper(par.id).has(id)) throw Error(p.name + ' đang là đời trên của cha mẹ mình');
+        let f = mine[wife - 1]; if (!f && wife > 1) throw Error('cha chưa có vợ thứ ' + wife);
+        if (!f) { f = crypto.randomUUID(); d.families[f] = { a: '', b: '', [side(d.people[par.id].gender)]: par.id, order: 1 }; }
+        d.people[id].family = f;
+      }
+      if (par) { const f = d.people[id].family; count[f] ??= Math.max(0, ...Object.values(d.people).filter(x => x.family === f).map(x => +x.order || 0)); if (!d.people[id].order) d.people[id].order = ++count[f]; }
+      const names = [];
+      wives.forEach((w, k) => { const q = parsePerson(w, d.people[id].gender === 'f' ? 'm' : 'f').p, fs = famOf(id), ex = fs.find(f => same(d.people[other(f, id)]?.name) === same(q.name));
+        const [sid, sh] = place(q, x => ex ? x === other(ex, id) : !famOf(x).length && !d.people[x].family);
+        if (!ex) { const lone = k === 0 && fs.find(f => !d.people[other(f, id)]); if (lone) d.families[lone] = { ...d.families[lone], [side(d.people[sid].gender)]: sid }; else d.families[crypto.randomUUID()] = { a: '', b: '', [side(d.people[id].gender)]: id, [side(d.people[sid].gender)]: sid, order: fs.length + 1 }; }
+        names.push(q.name + (sh ? ' (đã có)' : '')); });
+      rows.push({ lv, text: p.name + (had ? ' (đã có)' : '') + (names.length ? ' + ' + names.join(' + ') : ''), add: !had + names.filter(n => !n.endsWith('(đã có)')).length });
+    } catch (e) { errors.push('Dòng ' + (i + 1) + ': ' + e.message + '.'); }
+  });
+  return { rows, errors, add: rows.reduce((n, r) => n + r.add, 0) };
+}
+function quick() {
+  const box = document.getElementById('accIn'), dlg = document.getElementById('acc'), DRAFT = 'gp_nhap';
+  box.onclick = null;
+  box.innerHTML = `<div class="hd"><h2>Nhập nhanh</h2><button id="qX">Đóng</button></div>
+    <p>Mỗi dòng một người. Số đầu dòng là đời, con ghi ngay dưới cha mẹ. Vợ hoặc chồng ghi sau dấu +.</p>
+    <p style="font-size:16px;white-space:pre-wrap;border:1px solid var(--line);padding:10px">1 Nguyễn Văn A, 1905-1970, giỗ 12/3 + Trần Thị B
+2 Nguyễn Văn C, 1933-2002 + Lê Thị D, 1936
+3 Nguyễn Văn E, 1960
+3 Nguyễn Thị G, 1963
+2 Nguyễn Văn H, 1938</p>
+    <label>Danh sách<textarea id="qT" rows="12" autocapitalize="words" spellcheck="false"></textarea></label>
+    <p class="err" id="qE" role="alert" style="white-space:pre-line"></p><div id="qP"></div>
+    <div class="act"><button class="go" id="qV">Xem trước</button><button class="go" id="qS" hidden>Lưu</button></div>
+    <p style="font-size:16px">Ghi thêm được, cách nhau bằng dấu phẩy: nữ, mất, giỗ 2/9, con nuôi, mẹ 2 (con bà hai), chi Hai, húy Tâm, mộ Đồng Nghè, ghi chú ...</p>`;
+  const $ = i => document.getElementById(i), T = $('qT');
+  try { T.value = localStorage.getItem(DRAFT) || ''; } catch {}
+  T.oninput = () => { $('qS').hidden = true; $('qP').innerHTML = ''; try { localStorage.setItem(DRAFT, T.value); } catch {} };
+  $('qX').onclick = () => dlg.close();
+  $('qV').onclick = () => { const r = plan(structuredClone(data), T.value); $('qE').textContent = r.errors.join('\n');
+    $('qP').innerHTML = r.rows.map(x => `<p style="padding-left:${(x.lv - r.rows[0].lv) * 18}px">${x.lv}. ${esc(x.text)}</p>`).join('');
+    $('qS').hidden = r.errors.length > 0 || !r.rows.length; $('qS').textContent = 'Lưu, thêm ' + r.add + ' người'; };
+  $('qS').onclick = async () => { const b = $('qS'); b.disabled = true; b.textContent = 'Đang lưu…';
+    try { await change(d => { const r = plan(d, T.value); if (r.errors.length) throw Error(r.errors[0]); }); localStorage.removeItem(DRAFT); location.reload(); }
+    catch (e) { $('qE').textContent = 'Chưa lưu được. ' + e.message; b.hidden = true; }
+    b.disabled = false; };
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+
+/* ---- khởi động ---- */
+async function login() { await loginForm(false); location.reload(); }
+async function open() {
+  if (cfg && read(SES)) try { await pull(); user = current(); } catch { user = null; }
+  if (!user) await loadPublic();
+  document.getElementById('gate')?.remove();
+  accountBar();
+  if (!user) return db;
+  publish();
+  setInterval(async () => {
+    if (document.hidden || busy || document.querySelector('dialog[open]')) return;
+    const old = sha; try { await queue; await pull(); } catch { return; }
+    if (sha === old) return;
+    const u = current(); if (!u) return logout();
+    if (u.role !== user.role) return location.reload();
+    user = u; emit();
+  }, 60000);
+  return db;
+}
+document.body.insertAdjacentHTML('beforeend', '<div id="gate"><p>Đang mở gia phả…</p></div>');
+const opened = open().catch(() => { document.getElementById('gate')?.remove(); return null; });
+window.claude = { use: () => opened };
+})();
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),W=172,H=108,GX=20,GY=82;
@@ -299,11 +700,24 @@ function nextGio(p){const n=new Date,t=jd(n.getDate(),n.getMonth()+1,n.getFullYe
  let j=toSolar(+p.ld,+p.lm,y);if(j<t)j=toSolar(+p.ld,+p.lm,y+1);return{j,left:j-t}}
 const DOW=['Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy','Chủ nhật'];
 const gioList=()=>Object.keys(P).filter(i=>P[i].dead&&P[i].ld&&P[i].lm).map(i=>({i,...nextGio(P[i])})).sort((a,b)=>a.j-b.j);
-const leftT=n=>n?`Còn ${n} ngày`:'Hôm nay';
-function drawSoon(){const r=view==='tree'?gioList().slice(0,2):[];$('soon').hidden=!r.length;
- $('soon').innerHTML=r.map(({i,j,left})=>`<button data-p="${esc(i)}"><span><b>Giỗ ${esc(P[i].name)}</b><small>${DOW[j%7]} ${jdDate(j).slice(0,2).join('/')}, tức ${esc(P[i].ld)}/${esc(P[i].lm)} âm</small></span><span class="r">${leftT(left)}</span></button>`).join('')}
-function drawGio(){const r=gioList();
- $('gios').innerHTML=r.map(({i,j,left})=>`<li><button data-p="${esc(i)}"><span>${esc(P[i].name)}<small>${esc(P[i].ld)}/${esc(P[i].lm)} âm lịch, ${DOW[j%7]} ${jdDate(j).join('/')}</small></span><span class="r">${leftT(left)}</span></button></li>`).join('')||'<li class="muted">Chưa có ngày giỗ. Mở một người đã mất, chọn Sửa rồi nhập ngày âm.</li>'}
+let gm=0,lit=false;
+const ALTAR=`<svg viewBox="0 0 200 210" aria-hidden="true"><g class="smoke" fill="none" stroke="#f6e3bd" stroke-width="3" stroke-linecap="round"><path d="M84 92C70 74 98 62 84 44S96 18 86 4"/><path d="M100 84C86 66 114 54 100 36S110 12 102 0"/><path d="M116 92C130 74 102 62 116 44S104 18 114 4"/></g>
+<g stroke="#c8452a" stroke-width="3.5"><path d="M94 150L84 96M100 150V88M106 150L116 96"/></g><g class="tip" fill="#ffb12e"><circle cx="84" cy="95" r="4"/><circle cx="100" cy="87" r="4"/><circle cx="116" cy="95" r="4"/></g>
+<path d="M66 142H134Q140 186 118 190H82Q60 186 66 142Z" fill="#d9a441"/><path d="M118 142H134Q140 186 118 190H108Q126 176 118 142Z" fill="#a8741f"/><path d="M60 136H140V148H60Z" fill="#f2cf7c"/><path d="M82 190L76 202H88L90 190ZM118 190L124 202H112L110 190Z" fill="#a8741f"/><path d="M52 154q-10 2-6 14t18 6M148 154q10 2 6 14t-18 6" fill="none" stroke="#d9a441" stroke-width="6"/><path d="M65 158H135M66 178H134" fill="none" stroke="#7d1712" stroke-width="2"/><path d="M100 160L108 168L100 176L92 168Z" fill="#7d1712"/>
+<g fill="#c02a1c"><path d="M14 122H34V196H14ZM166 122H186V196H166Z"/></g><g fill="#8a1510"><path d="M27 122H34V196H27ZM179 122H186V196H179Z"/></g><g stroke="#4a2411" stroke-width="2"><path d="M24 122V114M176 122V114"/></g>
+<g class="flame"><path d="M24 78C36 96 36 114 24 116C12 114 12 96 24 78Z" fill="#ff9a1f"/><path d="M24 94c6 9 6 18 0 19c-6-1-6-10 0-19Z" fill="#fff0a8"/></g><g class="flame b"><path d="M176 78C188 96 188 114 176 116C164 114 164 96 176 78Z" fill="#ff9a1f"/><path d="M176 94c6 9 6 18 0 19c-6-1-6-10 0-19Z" fill="#fff0a8"/></g><path d="M4 196H196V206H4Z" fill="#e0b65e"/></svg>`;
+/* giỗ lần thứ mấy: chỉ tính khi biết đủ ngày mất dương lịch */
+function nth(p,j){const m=/^(\d+)\/(\d+)\/(\d+)$/.exec(p.death||'');if(!m)return year(p.death)?'mất năm '+year(p.death):'';const n=toLunar(...jdDate(j)).y-toLunar(+m[1],+m[2],+m[3]).y;return n<1?'':n===1?'giỗ đầu':n===2?'giỗ hết':'giỗ lần thứ '+n}
+function drawGio(){const r=gioList(),h=r[0];$('hero').hidden=$('yr').hidden=!h;
+ if(!h){$('gios').innerHTML='<p class="muted">Chưa có ngày giỗ. Mở một người đã mất, chọn Sửa thông tin rồi nhập ngày âm.</p>';return}
+ const p=P[h.i],same=r.filter(x=>x.j===h.j&&x!==h);
+ $('heroIn').innerHTML=`<div class="${lit?'lit':''}" id="altar">${ALTAR}</div><div><p>Giỗ gần nhất</p><h2>${esc(p.name)}</h2><div class="big">${h.left?h.left+'<small>ngày nữa</small>':'Hôm nay'}</div><p>${DOW[h.j%7]}, ${jdDate(h.j).join('/')}</p><p>Ngày ${esc(p.ld)} tháng ${esc(p.lm)} âm lịch${nth(p,h.j)?', '+esc(nth(p,h.j)):''}</p>${same.length?`<p>Cùng ngày: ${same.map(x=>esc(P[x.i].name)).join(', ')}</p>`:''}<div class="act"><button id="burn">${lit?'Đã thắp hương':'Thắp nén hương'}</button><button data-p="${esc(h.i)}">Xem thông tin</button></div></div>`;
+ $('burn').onclick=()=>{lit=!lit;$('altar').className=lit?'lit':'';$('burn').textContent=lit?'Đã thắp hương':'Thắp nén hương'};
+ $('yr').innerHTML=Array.from({length:12},(_,k)=>{const n=r.filter(x=>+P[x.i].lm===k+1).length;return`<button data-gm="${k+1}" aria-pressed="${gm===k+1}" aria-label="Tháng ${k+1} âm, ${n} ngày giỗ" ${n?'':'disabled'}>T${k+1}${n?`<i>${n}</i>`:''}</button>`}).join('');
+ let last='',out='';for(const{i,j,left}of gm?r.filter(x=>+P[x.i].lm===gm):r){const q=P[i],k='Tháng '+q.lm+' âm lịch';if(k!==last){out+=(last?'':'')+`<h3 class="mon">${esc(k)}</h3>`;last=k}
+  out+=`<button data-p="${esc(i)}" class="${left<=30?'near':''}"><span class="tile"><i>Tháng ${esc(q.lm)}</i><b>${esc(q.ld)}</b></span><span class="who">${esc(q.name)}<small>${esc([`${DOW[j%7]} ${jdDate(j).join('/')}`,G[i]&&'đời '+G[i],nth(q,j)].filter(Boolean).join(', '))}</small></span><span class="r">${left?`<b>${left}</b>ngày nữa`:'<b>Hôm</b>nay'}</span></button>`}
+ $('gios').innerHTML=out}
+$('yr').onclick=e=>{const b=e.target.closest('[data-gm]');if(b){gm=gm===+b.dataset.gm?0:+b.dataset.gm;drawGio()}};
 
 /* ---- lịch âm ---- */
 const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'],CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -434,11 +848,11 @@ $('info').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b
  b.disabled=true;ops.length=0;try{putOrders(pull(P[sel].family,sel,+P[sel].order||0));for(const f of[...(fams[sel]||[])])del('families',f);del('people',sel);await flush();index();shut()}catch(x){b.disabled=false;msg.textContent=failMsg(x)}};
 
 /* ---- điều khiển ---- */
-function draw(){for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===view);for(const v of['tree','list','gio','lich','tk'])$(v).hidden=v!==view;drawSoon();
+function draw(){for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===view);for(const v of['tree','list','gio','lich','tk'])$(v).hidden=v!==view;
  if(view==='tree')drawTree();else if(view==='list')drawList();else if(view==='gio')drawGio();else if(view==='lich')drawCal()}
 function setView(v){view=v;draw()}
 $('nav').onclick=e=>e.target.dataset.v&&setView(e.target.dataset.v);
-for(const i of['people','gios','soon','day','week'])$(i).onclick=e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)};
+for(const i of['people','gios','heroIn','day','week'])$(i).onclick=e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)};
 $('q').oninput=$('fGen').onchange=$('fBr').onchange=drawList;
 let moved=false,drag=null;const pan=$('pan');
 const pin=()=>$('stage').style.setProperty('--sx',pan.scrollLeft/zoom);pan.addEventListener('scroll',pin);
@@ -469,6 +883,15 @@ function startSample(){sample=true;P={};Fm={};
  $('note').hidden=false;$('noteT').textContent='Cây mẫu, tên tự đặt. Thay đổi ở đây không được lưu.';$('noteB').hidden=false;root=null;open={};needFit=true;index();draw()}
 $('demo').onclick=startSample;
 $('noteB').onclick=()=>{sample=false;P=real.P;Fm=real.F;$('note').hidden=true;$('noteB').hidden=true;root=null;open={};needFit=true;index();draw()};
+
+/* ---- cài lên màn hình chính ---- */
+let ask=null;
+function install(){if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('cai').hidden=true;return}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,inapp=/Zalo|FBAN|FBAV|Instagram/i.test(ua);
+ $('cai').hidden=false;$('caiB').hidden=!ask;
+ $('caiT').textContent=ask?'Mở gia phả bằng một biểu tượng trên màn hình, như các ứng dụng khác.':inapp?`Trang đang mở trong Zalo hoặc Facebook nên chưa cài được. Bấm dấu ba chấm ở góc trên, chọn mở bằng ${ios?'Safari':'Chrome'}, rồi vào lại mục này.`:ios?'Bấm nút Chia sẻ của Safari (ô vuông có mũi tên lên), kéo xuống chọn Thêm vào MH chính, rồi bấm Thêm.':'Mở menu ba chấm của Chrome, chọn Thêm vào màn hình chính hoặc Cài đặt ứng dụng.'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;install()});addEventListener('appinstalled',()=>{ask=null;$('cai').hidden=true});
+$('caiB').onclick=async()=>{const a=ask;ask=null;a.prompt();await a.userChoice;install()};install();
 
 /* ---- khởi động ---- */
 function empty(h,t,add){$('eH').textContent=h;$('eP').textContent=t;$('eB').hidden=false;$('first').hidden=!add}

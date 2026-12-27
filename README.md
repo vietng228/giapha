@@ -1,33 +1,31 @@
 # Gia phả họ Nguyễn
 
-Web tĩnh chạy trên GitHub Pages. Repo này chỉ chứa giao diện, **không có thông tin người trong họ**. Dữ liệu và tài khoản nằm trong một repo private riêng.
+Web tĩnh chạy trên GitHub Pages. Ai có link cũng xem được. Muốn cập nhật thì đăng nhập.
 
-| Repo | Chế độ | Chứa gì |
+| Nơi lưu | Chế độ | Chứa gì |
 | --- | --- | --- |
-| `giapha` | public (để dùng Pages miễn phí) | `index.html`, `store.js` |
-| `giapha-data` | **private** | `data/gia-pha.json`, app tự tạo |
+| repo `giapha`, nhánh `main` | public | Giao diện |
+| repo `giapha`, nhánh `data` | public | `data.json`, bản xem chung, app tự ghi |
+| repo `giapha-data` | **private** | Dữ liệu gốc và tài khoản |
+
+Bản xem chung **không có** ngày sinh, ghi chú và quan hệ con nuôi của người còn sống. Người đã mất thì hiện đầy đủ.
 
 ## Cài lần đầu
 
-1. Tạo repo private `giapha-data`, tick **Add a README** để có sẵn nhánh `main`.
-2. Tạo repo public `giapha`, tải các file này lên. Vào **Settings → Pages**, chọn nhánh `main`, thư mục `/ (root)`.
-3. Vào **GitHub → Settings → Developer settings → Fine-grained tokens**, tạo 2 mã, cả hai chỉ chọn repo `giapha-data`:
-   - Mã quản trị: **Contents: Read and write**
-   - Mã người xem: **Contents: Read-only**
-4. Mở link Pages, nhập chủ repo, tên repo và mã quản trị, rồi tạo tài khoản quản trị đầu tiên.
+1. Vào **GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token**. Chọn 2 repo `giapha` và `giapha-data`, cấp quyền **Contents: Read and write**.
+2. Mở trang, vào **Thành viên → Đăng nhập để cập nhật**, dán mã rồi bấm **Kết nối**.
+3. Tạo tài khoản quản trị đầu tiên.
 
-## Mời người trong họ
+## Thêm người cập nhật
 
-1. **Thành viên → Tài khoản → Thêm tài khoản**, chọn quyền Người xem.
-2. Ở phần **Link mời**, dán mã người xem rồi gửi link nhận được cho họ. Mở link xong chỉ cần đăng nhập.
+**Thành viên → Tài khoản**: thêm tên và mật khẩu, bấm **Chép link mời** rồi gửi riêng cho người đó.
 
-Người nhập cần sửa được dữ liệu thì tạo cho họ một mã riêng có quyền Read and write.
+Tên đăng nhập không phân biệt dấu, chữ hoa, khoảng trắng: "Cụ Ba" và "cuba" là một.
 
 ## Cần biết
 
-- Link mời chứa mã truy cập. Ai có link đều có thể đọc file dữ liệu qua GitHub, kể cả khi không có tài khoản trong app. Chỉ gửi riêng cho người trong họ, không đăng công khai.
-- Khóa tài khoản chỉ chặn trong app. Muốn chặn hẳn, xóa mã GitHub cũ, tạo mã mới và gửi lại link mời.
-- Mã GitHub có hạn dùng. Khi hết hạn, tạo mã mới và gửi lại link.
-- Không dán mã GitHub vào code hay tin nhắn công khai.
-- Mỗi lần lưu là một commit ghi tên tài khoản, nên xem lại hoặc khôi phục được bản cũ trong repo dữ liệu.
-- File dữ liệu tối đa 1 MB, khoảng vài nghìn người.
+- Link mời chứa mã có quyền sửa dữ liệu. Không đăng công khai, không dán mã vào code.
+- Khóa tài khoản chỉ chặn trong app. Muốn chặn hẳn thì xóa mã GitHub cũ, tạo mã mới và gửi lại link.
+- Người xem thấy thay đổi sau khoảng 5 phút.
+- Thông tin đã lên bản xem chung vẫn còn trong lịch sử nhánh `data` sau khi xóa.
+- Mỗi lần lưu là một commit ghi tên tài khoản trong `giapha-data`, có thể xem lại bản cũ.

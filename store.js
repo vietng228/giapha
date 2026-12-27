@@ -121,6 +121,7 @@ const db = {
   doc(path) { const [c, id] = path.split('/'); return {
     async set(d) { guard(); await change(x => { x[c][id] = d; }); },
     async delete() { guard(); await change(x => { delete x[c][id]; }); } }; },
+  async batch(list) { guard(); await change(x => { for (const [c, id, d] of list) if (d) x[c][id] = d; else delete x[c][id]; }); },
   collection: c => ({ onSnapshot(f) { listeners[c].push(f); f(snap(c)); } }),
 };
 
@@ -150,7 +151,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 #gate .seal{justify-self:center;width:84px;font:700 54px/80px "Noto Serif TC",serif;text-align:center;background:var(--son);color:var(--gold)}
 .acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px!important}.acct span{flex:1 1 180px;font:18px/1.3 Lora,serif}
 .usr{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.usr p{margin:0}
-.xem :is([data-a=edit],[data-a=child],[data-a=spouse],[data-a=parent],[data-a=del],#first){display:none}
+.xem :is(.ed,#first){display:none}
 </style>`);
 const field = (id, label, o = {}) => `<label>${label}<input id="${id}" type="${o.type || 'text'}" value="${esc(o.value)}" autocomplete="${o.ac || 'off'}" autocapitalize="none" spellcheck="false">${o.type === 'password' && o.ac === 'current-password' ? '<span class="ck"><input type="checkbox" id="sh"><span>Hiện mật khẩu</span></span>' : ''}</label>`;
 const val = id => document.getElementById(id).value.trim();
@@ -218,13 +219,14 @@ function loginForm(admin) { // admin: vừa nhập mã GitHub trên máy này
 function accountBar() {
   document.body.classList.toggle('xem', !user);
   document.getElementById('list').insertAdjacentHTML('afterbegin', `<div class="acct">${user
-    ? `<span>${esc(user.username)}, ${ROLES[user.role].toLowerCase()}</span>${user.role === 'admin' ? '<button id="aM">Tài khoản</button>' : ''}<button id="aO">Đăng xuất</button><p class="err" id="pubE" role="alert"></p>`
+    ? `<span>${esc(user.username)}, ${ROLES[user.role].toLowerCase()}</span><button id="aN">Nhập nhanh</button>${user.role === 'admin' ? '<button id="aM">Tài khoản</button>' : ''}<button id="aO">Đăng xuất</button><p class="err" id="pubE" role="alert"></p>`
     : '<span>Đang xem gia phả</span><button data-in>Đăng nhập để cập nhật</button>'}</div>`);
   if (!user) {
     document.getElementById('eB').insertAdjacentHTML('beforeend', '<button data-in>Đăng nhập để cập nhật</button>');
     for (const b of document.querySelectorAll('[data-in]')) b.onclick = login; return;
   }
   document.getElementById('aO').onclick = logout;
+  document.getElementById('aN').onclick = quick;
   if (user.role === 'admin') document.getElementById('aM').onclick = () => accounts();
 }
 document.body.insertAdjacentHTML('beforeend', '<dialog id="acc" aria-label="Tài khoản"><div class="in" id="accIn"></div></dialog>');
@@ -258,6 +260,97 @@ function accounts(msg = '') {
     try { check(name, pw); if (data.users.some(u => u.username === name)) throw Error('Tên đăng nhập đã có.'); } catch (x) { return fail(x); }
     const u = { id: crypto.randomUUID(), username: name, role, disabled: false, version: crypto.randomUUID(), ...await hash(pw) };
     save(async () => { await change(d => { d.users.push(u); }); await enroll(name, pw); }, 'Đã thêm. Nhắn cho họ: tên ' + name + ', mật khẩu ' + pw); };
+}
+
+/* ---- nhập nhanh: mỗi dòng một người, số đầu dòng là đời ---- */
+const same = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+const yr = s => (s || '').split('/').pop();
+function isDate(s) { const m = /^(?:(?:(\d{1,2})\/)?(\d{1,2})\/)?(\d{4})$/.exec(s); return !!m && !(m[2] && (m[2] < 1 || m[2] > 12)) && !(m[1] && (m[1] < 1 || m[1] > new Date(m[3], m[2], 0).getDate())); }
+function parsePerson(text, gender) {
+  const [name, ...rest] = text.split(',').map(x => x.trim()).filter(Boolean), p = { name: (name || '').replace(/\s+/g, ' ') }; let wife = 1;
+  if (!p.name) throw Error('thiếu tên');
+  if (/\d/.test(p.name)) throw Error('thiếu dấu phẩy sau tên "' + p.name + '"');
+  p.gender = gender || (/\sthị\s/i.test(p.name.normalize('NFC')) ? 'f' : 'm');
+  for (const raw of rest) { const t = raw.normalize('NFC'), l = t.toLowerCase(); let m;
+    if (l === 'nam') p.gender = 'm'; else if (l === 'nữ') p.gender = 'f'; else if (l === 'con nuôi') p.kind = 'nuoi'; else if (l === 'mất' || l === 'đã mất') p.dead = true;
+    else if ((m = /^giỗ (\d{1,2})\/(\d{1,2})( nhuận)?$/.exec(l)) && m[1] >= 1 && m[1] <= 30 && m[2] >= 1 && m[2] <= 12) { p.dead = true; p.ld = +m[1]; p.lm = +m[2]; p.leap = !!m[3]; }
+    else if ((m = /^mẹ (\d)$/.exec(l))) wife = +m[1];
+    else if ((m = /^(chi|húy|mộ|ghi chú) (.+)$/i.exec(t))) p[{ chi: 'branch', 'húy': 'alias', 'mộ': 'grave', 'ghi chú': 'bio' }[m[1].toLowerCase()]] = m[1].toLowerCase() === 'chi' ? t[0].toUpperCase() + t.slice(1) : m[2];
+    else if (isDate(l)) p.birth = l;
+    else if ((m = /^([\d/]+|\?)?\s*[-–—]\s*([\d/]+|\?)$/.exec(l)) && [m[1], m[2]].every(x => !x || x === '?' || isDate(x))) {
+      p.dead = true; if (m[1] && m[1] !== '?') p.birth = m[1]; if (m[2] !== '?') p.death = m[2];
+      if (p.birth && p.death && +yr(p.death) < +yr(p.birth)) throw Error('năm mất trước năm sinh');
+    } else throw Error('không hiểu "' + raw + '"');
+  }
+  if (p.grave) p.dead = true;
+  const full = /^(\d+)\/(\d+)\/(\d+)$/.exec(p.death || '');
+  if (full && !p.ld) { const l = toLunar(+full[1], +full[2], +full[3]); Object.assign(p, { ld: l.d, lm: l.m, leap: l.leap }); }
+  return { p, wife };
+}
+/* Ghép danh sách vào d (sửa trực tiếp trên d). Người trùng tên, không lệch năm thì dùng lại và chỉ điền chỗ còn trống. */
+function plan(d, text) {
+  const rows = [], errors = [], stack = [], used = new Set, count = {}, now = Date.now();
+  const famOf = id => Object.keys(d.families).filter(f => d.families[f].a === id || d.families[f].b === id).sort((x, y) => (d.families[x].order || 1) - (d.families[y].order || 1));
+  const other = (f, id) => d.families[f].a === id ? d.families[f].b : d.families[f].a, side = g => g === 'f' ? 'b' : 'a';
+  const near = (a, b) => ['birth', 'death'].every(k => !a[k] || !b[k] || yr(a[k]) === yr(b[k]));
+  const upper = (id, seen = new Set) => { if (!id || seen.has(id)) return seen; seen.add(id); const f = d.families[d.people[id]?.family]; if (f) { upper(f.a, seen); upper(f.b, seen); } return seen; };
+  const place = (p, ok) => { const hit = Object.keys(d.people).filter(id => !used.has(id) && same(d.people[id].name) === same(p.name) && near(d.people[id], p) && ok(id));
+    if (hit.length > 1) throw Error('có ' + hit.length + ' người tên ' + p.name + ' trong gia phả, ghi thêm năm sinh');
+    const id = hit[0] || crypto.randomUUID(), old = d.people[id] || {}, r = { ...old };
+    for (const k in p) if (k !== 'name' && k !== 'gender' && !r[k]) r[k] = p[k];
+    d.people[id] = { ...r, name: old.name || p.name, gender: old.gender || p.gender, updated: now }; used.add(id); return [id, !!hit[0]]; };
+  text.split('\n').forEach((line, i) => { if (!line.trim()) return;
+    try {
+      const m = /^\s*(\d{1,2})\s*[.):]?\s+(.+)$/.exec(line.replace(/\u00a0/g, ' ')); if (!m) throw Error('đầu dòng cần số đời, ví dụ: 2 Nguyễn Văn A');
+      const lv = +m[1], [self, ...wives] = m[2].split('+'), { p, wife } = parsePerson(self);
+      let par = null;
+      if (stack.length) { while (stack.length && stack.at(-1).lv >= lv) stack.pop(); par = stack.at(-1); if (!par) { if (rows.length) throw Error('không tìm thấy cha mẹ ở đời ' + (lv - 1) + ' phía trên'); } else if (par.lv !== lv - 1) throw Error('nhảy từ đời ' + par.lv + ' sang đời ' + lv); }
+      const mine = par ? famOf(par.id) : [];
+      const [id, had] = place(p, x => !par || !d.people[x].family || !d.families[d.people[x].family] || mine.includes(d.people[x].family));
+      stack.push({ lv, id });
+      if (par && !mine.includes(d.people[id].family)) {
+        if (upper(par.id).has(id)) throw Error(p.name + ' đang là đời trên của cha mẹ mình');
+        let f = mine[wife - 1]; if (!f && wife > 1) throw Error('cha chưa có vợ thứ ' + wife);
+        if (!f) { f = crypto.randomUUID(); d.families[f] = { a: '', b: '', [side(d.people[par.id].gender)]: par.id, order: 1 }; }
+        d.people[id].family = f;
+      }
+      if (par) { const f = d.people[id].family; count[f] ??= Math.max(0, ...Object.values(d.people).filter(x => x.family === f).map(x => +x.order || 0)); if (!d.people[id].order) d.people[id].order = ++count[f]; }
+      const names = [];
+      wives.forEach((w, k) => { const q = parsePerson(w, d.people[id].gender === 'f' ? 'm' : 'f').p, fs = famOf(id), ex = fs.find(f => same(d.people[other(f, id)]?.name) === same(q.name));
+        const [sid, sh] = place(q, x => ex ? x === other(ex, id) : !famOf(x).length && !d.people[x].family);
+        if (!ex) { const lone = k === 0 && fs.find(f => !d.people[other(f, id)]); if (lone) d.families[lone] = { ...d.families[lone], [side(d.people[sid].gender)]: sid }; else d.families[crypto.randomUUID()] = { a: '', b: '', [side(d.people[id].gender)]: id, [side(d.people[sid].gender)]: sid, order: fs.length + 1 }; }
+        names.push(q.name + (sh ? ' (đã có)' : '')); });
+      rows.push({ lv, text: p.name + (had ? ' (đã có)' : '') + (names.length ? ' + ' + names.join(' + ') : ''), add: !had + names.filter(n => !n.endsWith('(đã có)')).length });
+    } catch (e) { errors.push('Dòng ' + (i + 1) + ': ' + e.message + '.'); }
+  });
+  return { rows, errors, add: rows.reduce((n, r) => n + r.add, 0) };
+}
+function quick() {
+  const box = document.getElementById('accIn'), dlg = document.getElementById('acc'), DRAFT = 'gp_nhap';
+  box.onclick = null;
+  box.innerHTML = `<div class="hd"><h2>Nhập nhanh</h2><button id="qX">Đóng</button></div>
+    <p>Mỗi dòng một người. Số đầu dòng là đời, con ghi ngay dưới cha mẹ. Vợ hoặc chồng ghi sau dấu +.</p>
+    <p style="font-size:16px;white-space:pre-wrap;border:1px solid var(--line);padding:10px">1 Nguyễn Văn A, 1905-1970, giỗ 12/3 + Trần Thị B
+2 Nguyễn Văn C, 1933-2002 + Lê Thị D, 1936
+3 Nguyễn Văn E, 1960
+3 Nguyễn Thị G, 1963
+2 Nguyễn Văn H, 1938</p>
+    <label>Danh sách<textarea id="qT" rows="12" autocapitalize="words" spellcheck="false"></textarea></label>
+    <p class="err" id="qE" role="alert" style="white-space:pre-line"></p><div id="qP"></div>
+    <div class="act"><button class="go" id="qV">Xem trước</button><button class="go" id="qS" hidden>Lưu</button></div>
+    <p style="font-size:16px">Ghi thêm được, cách nhau bằng dấu phẩy: nữ, mất, giỗ 2/9, con nuôi, mẹ 2 (con bà hai), chi Hai, húy Tâm, mộ Đồng Nghè, ghi chú ...</p>`;
+  const $ = i => document.getElementById(i), T = $('qT');
+  try { T.value = localStorage.getItem(DRAFT) || ''; } catch {}
+  T.oninput = () => { $('qS').hidden = true; $('qP').innerHTML = ''; try { localStorage.setItem(DRAFT, T.value); } catch {} };
+  $('qX').onclick = () => dlg.close();
+  $('qV').onclick = () => { const r = plan(structuredClone(data), T.value); $('qE').textContent = r.errors.join('\n');
+    $('qP').innerHTML = r.rows.map(x => `<p style="padding-left:${(x.lv - r.rows[0].lv) * 18}px">${x.lv}. ${esc(x.text)}</p>`).join('');
+    $('qS').hidden = r.errors.length > 0 || !r.rows.length; $('qS').textContent = 'Lưu, thêm ' + r.add + ' người'; };
+  $('qS').onclick = async () => { const b = $('qS'); b.disabled = true; b.textContent = 'Đang lưu…';
+    try { await change(d => { const r = plan(d, T.value); if (r.errors.length) throw Error(r.errors[0]); }); localStorage.removeItem(DRAFT); location.reload(); }
+    catch (e) { $('qE').textContent = 'Chưa lưu được. ' + e.message; b.hidden = true; }
+    b.disabled = false; };
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
 }
 
 /* ---- khởi động ---- */

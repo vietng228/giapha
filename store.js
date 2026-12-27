@@ -1,0 +1,203 @@
+/* Đăng nhập và lưu dữ liệu vào repo GitHub private.
+   Trang chính gọi window.claude.use('db') để lấy kho dữ liệu; file này cung cấp kho đó. */
+(() => {
+const CFG = 'gp_cfg', SES = 'gp_session', API = 'https://api.github.com/repos/';
+const ROLES = { admin: 'Quản trị', edit: 'Người nhập', view: 'Người xem' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const read = k => { try { return JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k)); } catch { return null; } };
+let cfg = read(CFG), data = null, sha = null, user = null, queue = Promise.resolve(), busy = false;
+const listeners = { people: [], families: [] };
+
+/* ---- GitHub ---- */
+const repoUrl = () => API + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo);
+const fileUrl = () => repoUrl() + '/contents/' + cfg.path.split('/').map(encodeURIComponent).join('/');
+const call = (url, opt = {}) => fetch(url, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } })
+  .catch(() => { throw Error('Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.'); });
+const enc = o => { let s = ''; for (const b of new TextEncoder().encode(JSON.stringify(o))) s += String.fromCharCode(b); return btoa(s); };
+const dec = b => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0))));
+function httpError(r) {
+  if (r.status === 401) return Error('Mã truy cập GitHub sai hoặc đã hết hạn.');
+  if (r.status === 403) return Error('Mã truy cập không có quyền ghi, hoặc GitHub đang giới hạn. Thử lại sau.');
+  if (r.status === 404) return Error('Không tìm thấy repo, hoặc mã truy cập không được cấp quyền vào repo này.');
+  return Error('GitHub báo lỗi ' + r.status + '.');
+}
+async function pull() {
+  const r = await call(fileUrl() + '?ref=' + encodeURIComponent(cfg.branch));
+  if (r.status === 404) { // file chưa có, hay là không vào được repo?
+    const repo = await call(repoUrl());
+    if (!repo.ok) throw httpError(repo);
+    if (!(await repo.json()).private) throw Error('Repo này đang công khai. Chuyển repo dữ liệu sang private rồi kết nối lại.');
+    sha = null; data = { users: [], people: {}, families: {} }; return;
+  }
+  if (!r.ok) throw httpError(r);
+  const j = await r.json();
+  if (!j.content) throw Error('File dữ liệu quá lớn để đọc trực tiếp.');
+  if (j.sha !== sha) { data = { users: [], people: {}, families: {}, ...dec(j.content) }; sha = j.sha; }
+}
+/* Mỗi lần lưu là một commit. Máy khác vừa lưu thì tải bản mới rồi áp lại đúng thay đổi này. */
+function change(fn, who = user?.username) {
+  const job = queue.then(async () => {
+    busy = true;
+    try {
+      for (let i = 0; ; i++) {
+        const next = structuredClone(data); fn(next);
+        const r = await call(fileUrl(), { method: 'PUT', body: JSON.stringify({ message: 'Cập nhật gia phả (' + who + ')', content: enc(next), branch: cfg.branch, ...(sha && { sha }) }) });
+        if (r.ok) { sha = (await r.json()).content.sha; data = next; emit(); return; }
+        if (i > 1 || (r.status !== 409 && r.status !== 422)) throw httpError(r);
+        await pull();
+      }
+    } finally { busy = false; }
+  });
+  queue = job.catch(() => {});
+  return job;
+}
+
+/* ---- kho dữ liệu cho trang chính ---- */
+const snap = c => ({ docs: Object.entries(data[c]).map(([id, d]) => ({ id, data: () => d })), metadata: { fromCache: false } });
+const emit = () => { for (const c in listeners) for (const f of listeners[c]) f(snap(c)); };
+const canEdit = () => user && user.role !== 'view';
+const guard = () => { if (!canEdit()) throw Object.assign(Error(), { code: 'invalid_argument' }); };
+const db = {
+  doc(path) { const [c, id] = path.split('/'); return {
+    async set(d) { guard(); await change(x => { x[c][id] = d; }); },
+    async delete() { guard(); await change(x => { delete x[c][id]; }); } }; },
+  collection: c => ({ onSnapshot(f) { listeners[c].push(f); f(snap(c)); } }),
+};
+
+/* ---- tài khoản ---- */
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hash(pw, salt = hex(crypto.getRandomValues(new Uint8Array(16)))) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: Uint8Array.from(salt.match(/../g), x => parseInt(x, 16)), iterations: 600000, hash: 'SHA-256' }, key, 256);
+  return { salt, hash: hex(bits) };
+}
+function check(name, pw) {
+  if (name !== undefined && !/^[a-z0-9._-]{3,40}$/.test(name)) throw Error('Tên đăng nhập gồm 3 đến 40 chữ không dấu, số, dấu . _ -');
+  if (pw.length < 8) throw Error('Mật khẩu cần ít nhất 8 ký tự.');
+}
+const current = () => { const s = read(SES); return s && data.users.find(u => u.id === s.id && u.version === s.version && !u.disabled) || null; };
+const logout = () => { sessionStorage.removeItem(SES); localStorage.removeItem(SES); location.reload(); };
+
+/* ---- màn hình đăng nhập ---- */
+document.head.insertAdjacentHTML('beforeend', `<style>
+#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--field);display:grid;place-items:center;padding:20px}
+#gate .in{width:min(460px,100%);min-height:0;background:var(--bg)}#gate h2{text-align:center;font-size:34px}#gate p{margin:0}
+#gate .seal{justify-self:center;width:84px;font:700 54px/80px "Noto Serif TC",serif;text-align:center;background:var(--son);color:var(--gold)}
+.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px!important}.acct span{flex:1 1 180px;font:18px/1.3 Lora,serif}
+.usr{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.usr p{margin:0}
+.xem :is([data-a=edit],[data-a=child],[data-a=spouse],[data-a=parent],[data-a=del],#first){display:none}
+</style>`);
+const field = (id, label, o = {}) => `<label>${label}<input id="${id}" type="${o.type || 'text'}" value="${esc(o.value)}" autocomplete="${o.ac || 'off'}" autocapitalize="none" spellcheck="false"></label>`;
+const val = id => document.getElementById(id).value.trim();
+function gate(title, body, button, submit) {
+  document.getElementById('gate')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="gate"><div class="in"><span class="seal" aria-hidden="true">阮</span><h2>${title}</h2><form id="gF" novalidate>${body}<p class="err" id="gE" role="alert"></p><button class="go" id="gB">${button}</button></form><div id="gX" class="act"></div></div></div>`);
+  return new Promise(done => { document.getElementById('gF').onsubmit = async e => {
+    e.preventDefault(); const b = document.getElementById('gB'); b.disabled = true; b.textContent = 'Đang xử lý…';
+    try { await submit(); done(); } catch (x) { document.getElementById('gE').textContent = x.message; }
+    b.disabled = false; b.textContent = button;
+  }; });
+}
+const connectForm = msg => {
+  const p = gate('Kết nối gia phả', '<p>Chỉ làm một lần trên mỗi máy. Nếu được gửi link mời thì mở link đó, không cần điền.</p>'
+    + field('gO', 'Chủ repo', { value: cfg?.owner || 'vietng228' }) + field('gR', 'Repo dữ liệu (private)', { value: cfg?.repo || 'giapha-data' })
+    + field('gT', 'Mã truy cập GitHub (token)', { type: 'password' }), 'Kết nối', async () => {
+    cfg = { owner: val('gO'), repo: val('gR'), branch: 'main', path: 'data/gia-pha.json', token: val('gT') };
+    if (!cfg.owner || !cfg.repo || !cfg.token) throw Error('Điền đủ ba ô.');
+    sha = null; await pull(); localStorage.setItem(CFG, JSON.stringify(cfg));
+  });
+  if (msg) document.getElementById('gE').textContent = msg;
+  return p;
+};
+async function signIn(u, keep) {
+  sessionStorage.removeItem(SES); localStorage.removeItem(SES);
+  (keep ? localStorage : sessionStorage).setItem(SES, JSON.stringify({ id: u.id, version: u.version })); user = u;
+}
+const setupForm = () => gate('Tạo quản trị đầu tiên', '<p>Gia phả chưa có tài khoản nào.</p>' + field('u', 'Tên đăng nhập', { value: 'admin', ac: 'username' })
+  + field('p', 'Mật khẩu (ít nhất 8 ký tự)', { type: 'password', ac: 'new-password' }) + field('p2', 'Nhập lại mật khẩu', { type: 'password', ac: 'new-password' }), 'Tạo tài khoản', async () => {
+  const name = val('u').toLowerCase(), pw = document.getElementById('p').value; check(name, pw);
+  if (pw !== document.getElementById('p2').value) throw Error('Hai mật khẩu chưa giống nhau.');
+  const u = { id: crypto.randomUUID(), username: name, role: 'admin', disabled: false, version: crypto.randomUUID(), ...await hash(pw) };
+  await change(d => { if (d.users.length) throw Error('Đã có quản trị. Tải lại trang để đăng nhập.'); d.users.push(u); }, name);
+  signIn(u, true);
+});
+const loginForm = () => {
+  const p = gate('Gia phả họ Nguyễn', field('u', 'Tên đăng nhập', { ac: 'username' }) + field('p', 'Mật khẩu', { type: 'password', ac: 'current-password' })
+    + '<label class="ck"><input type="checkbox" id="k" checked><span>Nhớ đăng nhập trên máy này</span></label>', 'Đăng nhập', async () => {
+    const u = data.users.find(x => x.username === val('u').toLowerCase() && !x.disabled);
+    const h = await hash(document.getElementById('p').value, u?.salt);
+    if (!u || h.hash !== u.hash) throw Error('Tên đăng nhập hoặc mật khẩu chưa đúng.');
+    signIn(u, document.getElementById('k').checked);
+  });
+  document.getElementById('gX').innerHTML = '<button id="gC">Đổi kết nối</button>';
+  document.getElementById('gC').onclick = () => { localStorage.removeItem(CFG); location.reload(); };
+  return p;
+};
+
+/* ---- quản lý tài khoản ---- */
+function accountBar() {
+  document.body.classList.toggle('xem', !canEdit());
+  document.getElementById('list').insertAdjacentHTML('afterbegin', `<div class="acct"><span>${esc(user.username)}, ${ROLES[user.role].toLowerCase()}</span>${user.role === 'admin' ? '<button id="aM">Tài khoản</button>' : ''}<button id="aO">Đăng xuất</button></div>`);
+  document.getElementById('aO').onclick = logout;
+  if (user.role === 'admin') document.getElementById('aM').onclick = () => accounts();
+}
+document.body.insertAdjacentHTML('beforeend', '<dialog id="acc" aria-label="Tài khoản"><div class="in" id="accIn"></div></dialog>');
+function accounts(msg = '') {
+  const box = document.getElementById('accIn'), dlg = document.getElementById('acc');
+  box.innerHTML = `<div class="hd"><h2>Tài khoản</h2><button data-o="close">Đóng</button></div><p class="err" id="aE" role="alert">${esc(msg)}</p>`
+    + data.users.map(u => `<div class="usr" data-id="${esc(u.id)}"><p>${esc(u.username)}, ${ROLES[u.role].toLowerCase()}${u.disabled ? ', đã khóa' : ''}</p><div class="act"><button data-o="pw">Đổi mật khẩu</button>${u.id === user.id ? '' : `<button data-o="lock">${u.disabled ? 'Mở khóa' : 'Khóa'}</button>`}</div></div>`).join('')
+    + `<form id="aF" class="usr" novalidate><h2>Thêm tài khoản</h2>${field('nU', 'Tên đăng nhập')}${field('nP', 'Mật khẩu (ít nhất 8 ký tự)', { type: 'password', ac: 'new-password' })}<label>Quyền<select id="nR"><option value="view">Người xem</option><option value="edit">Người nhập</option><option value="admin">Quản trị</option></select></label><button class="go">Thêm</button></form>`
+    + `<form id="iF" class="usr" novalidate><h2>Link mời</h2><p>Người nhận mở link là máy tự kết nối, chỉ còn đăng nhập. Dùng mã GitHub <b>chỉ có quyền đọc</b> (Contents: Read-only) cho người xem.</p>${field('iT', 'Mã GitHub cho người nhận', { type: 'password' })}<button>Tạo và chép link</button><p id="iL" style="overflow-wrap:anywhere"></p></form>`;
+  if (!dlg.open) dlg.showModal();
+  const fail = e => { document.getElementById('aE').textContent = e.message; dlg.scrollTop = 0; };
+  const save = async fn => { try { await change(fn); accounts('Đã lưu.'); } catch (e) { fail(e); } };
+  box.onclick = async e => {
+    const b = e.target.closest('[data-o]'); if (!b) return;
+    if (b.dataset.o === 'close') return dlg.close();
+    const row = b.closest('.usr'), id = row.dataset.id;
+    if (b.dataset.o === 'lock') { b.disabled = true; return save(d => { const u = d.users.find(x => x.id === id); u.disabled = !u.disabled; u.version = crypto.randomUUID(); }); }
+    if (b.dataset.o === 'pw' && !row.querySelector('form')) {
+      row.insertAdjacentHTML('beforeend', `<form novalidate>${field('cP', 'Mật khẩu mới', { type: 'password', ac: 'new-password' })}<button class="go">Lưu mật khẩu</button></form>`);
+      row.querySelector('form').onsubmit = async ev => { ev.preventDefault(); const pw = row.querySelector('input').value;
+        try { check(undefined, pw); } catch (x) { return fail(x); }
+        const h = await hash(pw), version = crypto.randomUUID();
+        await save(d => Object.assign(d.users.find(x => x.id === id), h, { version }));
+        if (id === user.id) logout(); };
+    }
+  };
+  document.getElementById('aF').onsubmit = async e => { e.preventDefault();
+    const name = val('nU').toLowerCase(), pw = document.getElementById('nP').value, role = document.getElementById('nR').value;
+    try { check(name, pw); if (data.users.some(u => u.username === name)) throw Error('Tên đăng nhập đã có.'); } catch (x) { return fail(x); }
+    const u = { id: crypto.randomUUID(), username: name, role, disabled: false, version: crypto.randomUUID(), ...await hash(pw) };
+    save(d => { d.users.push(u); }); };
+  document.getElementById('iF').onsubmit = async e => { e.preventDefault(); const token = val('iT'), out = document.getElementById('iL');
+    if (!token) { out.textContent = 'Dán mã GitHub vào ô trên.'; return; }
+    if (token === cfg.token) { out.textContent = 'Đây là mã của quản trị, có quyền ghi. Tạo một mã khác chỉ có quyền đọc.'; return; }
+    const link = location.origin + location.pathname + '#moi=' + enc({ ...cfg, token }).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    out.textContent = link; try { await navigator.clipboard.writeText(link); out.textContent = 'Đã chép. ' + link; } catch {} };
+}
+
+/* ---- khởi động ---- */
+async function open() {
+  const m = /^#moi=([\w-]+)$/.exec(location.hash);
+  if (m) { history.replaceState(null, '', location.pathname); try { cfg = dec(m[1].replace(/-/g, '+').replace(/_/g, '/')); localStorage.setItem(CFG, JSON.stringify(cfg)); } catch {} }
+  if (!cfg) await connectForm();
+  else try { await pull(); } catch (e) { await connectForm(e.message); }
+  user = current();
+  if (!user) await (data.users.length ? loginForm() : setupForm());
+  document.getElementById('gate')?.remove();
+  accountBar();
+  setInterval(async () => {
+    if (document.hidden || busy || document.querySelector('dialog[open]')) return;
+    const old = sha; try { await queue; await pull(); } catch { return; }
+    if (sha === old) return;
+    const u = current(); if (!u) return logout();
+    if (u.role !== user.role) return location.reload();
+    user = u; emit();
+  }, 60000);
+  return db;
+}
+document.body.insertAdjacentHTML('beforeend', '<div id="gate"><p>Đang mở gia phả…</p></div>');
+const opened = open();
+window.claude = { use: () => opened };
+})();

@@ -149,7 +149,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 #gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--field);display:grid;place-items:center;padding:20px}
 #gate .in{width:min(460px,100%);min-height:0;background:var(--bg)}#gate h2{text-align:center;font-size:34px}#gate p{margin:0}
 #gate .seal{justify-self:center;width:84px;font:700 54px/80px "Noto Serif TC",serif;text-align:center;background:var(--son);color:var(--gold)}
-.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px!important}.acct span{flex:1 1 180px;font:18px/1.3 Lora,serif}
+#tkIn{display:grid;gap:16px;margin-top:16px!important;justify-items:start}#tkIn .kid{width:min(420px,100%);grid-template-columns:56px 1fr}#pubE{padding:6px 16px}#aN{width:100%;margin-bottom:14px}
 .usr{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.usr p{margin:0}
 .xem :is(.ed,#first){display:none}
 </style>`);
@@ -218,15 +218,18 @@ function loginForm(admin) { // admin: vừa nhập mã GitHub trên máy này
 /* ---- quản lý tài khoản ---- */
 function accountBar() {
   document.body.classList.toggle('xem', !user);
-  document.getElementById('list').insertAdjacentHTML('afterbegin', `<div class="acct">${user
-    ? `<span>${esc(user.username)}, ${ROLES[user.role].toLowerCase()}</span><button id="aN">Nhập nhanh</button>${user.role === 'admin' ? '<button id="aM">Tài khoản</button>' : ''}<button id="aO">Đăng xuất</button><p class="err" id="pubE" role="alert"></p>`
-    : '<span>Đang xem gia phả</span><button data-in>Đăng nhập để cập nhật</button>'}</div>`);
+  document.getElementById('note').insertAdjacentHTML('afterend', '<p class="err" id="pubE" role="alert"></p>');
+  document.getElementById('list').insertAdjacentHTML('afterbegin', '<button class="add w ed" id="aN">Nhập nhanh nhiều người</button>');
+  document.getElementById('aN').onclick = quick;
+  document.getElementById('tkIn').innerHTML = user
+    ? `<div class="kid"><b>${esc(user.username[0].toUpperCase())}</b><button disabled>${esc(user.username)}<small>${ROLES[user.role]}</small></button></div>
+      <div class="act">${user.role === 'admin' ? '<button class="go" id="aM">Quản lý tài khoản</button>' : ''}<button id="aO">Đăng xuất</button></div>`
+    : '<p>Bạn đang xem gia phả, không cần tài khoản. Muốn thêm hoặc sửa thông tin thì đăng nhập bằng tên và mật khẩu quản trị cấp.</p><button class="go" data-in>Đăng nhập để cập nhật</button>';
   if (!user) {
     document.getElementById('eB').insertAdjacentHTML('beforeend', '<button data-in>Đăng nhập để cập nhật</button>');
     for (const b of document.querySelectorAll('[data-in]')) b.onclick = login; return;
   }
   document.getElementById('aO').onclick = logout;
-  document.getElementById('aN').onclick = quick;
   if (user.role === 'admin') document.getElementById('aM').onclick = () => accounts();
 }
 document.body.insertAdjacentHTML('beforeend', '<dialog id="acc" aria-label="Tài khoản"><div class="in" id="accIn"></div></dialog>');
